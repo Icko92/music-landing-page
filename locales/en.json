@@ -84,35 +84,35 @@
         "id": "track-1",
         "title": "Oro at Dawn",
         "description": "Slow-building circle dance with kaval drone and layered voices.",
-        "src": "audio/track1.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_1.mp3",
         "duration": "3:42"
       },
       {
         "id": "track-2",
         "title": "River Braids",
         "description": "Tambura-led melody, soft tapan pulse, and whispered refrains.",
-        "src": "audio/track2.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_2.mp3",
         "duration": "4:06"
       },
       {
         "id": "track-3",
         "title": "Mountain Fire",
         "description": "Gaida runs over a 7/8 rhythm with bright vocal ornaments.",
-        "src": "audio/track3.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_3.mp3",
         "duration": "2:58"
       },
       {
         "id": "track-4",
         "title": "Stonebridge Lullaby",
         "description": "An intimate vocal duet with frame drum and bowed textures.",
-        "src": "audio/track4.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_4.mp3",
         "duration": "3:21"
       },
       {
         "id": "track-5",
         "title": "Festival Glow",
         "description": "Up-tempo oro built for open-air stages and late-night dancing.",
-        "src": "audio/track5.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_5.mp3",
         "duration": "4:28"
       }
     ]

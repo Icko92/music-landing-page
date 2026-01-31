@@ -84,35 +84,35 @@
         "id": "track-1",
         "title": "Оро на Зора",
         "description": "Бавно растечко оро со кавал и слоеви гласови.",
-        "src": "audio/track1.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_1.mp3",
         "duration": "3:42"
       },
       {
         "id": "track-2",
         "title": "Речни Плетенки",
         "description": "Тамбура води мелодија со мек тапански пулс.",
-        "src": "audio/track2.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_2.mp3",
         "duration": "4:06"
       },
       {
         "id": "track-3",
         "title": "Планински Оган",
         "description": "Гајдарски линии над 7/8 ритам и орнаментирани вокали.",
-        "src": "audio/track3.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_3.mp3",
         "duration": "2:58"
       },
       {
         "id": "track-4",
         "title": "Камен Мост",
         "description": "Интимен двоглас со рамков тапан и топли текстури.",
-        "src": "audio/track4.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_4.mp3",
         "duration": "3:21"
       },
       {
         "id": "track-5",
         "title": "Фестивален Сјај",
         "description": "Брзо оро за отворени сцени и ноќни играња.",
-        "src": "audio/track5.mp3",
+        "src": "https://pub-64c780ddfaf54737ac00e040862e5917.r2.dev/audio/file_example_5.mp3",
         "duration": "4:28"
       }
     ]
