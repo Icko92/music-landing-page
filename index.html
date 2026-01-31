@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zlatna Reka – Balkan Ethno Band</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+
+    <script type="text/babel">
+      const { useEffect, useMemo, useRef, useState } = React;
+
+      const STORAGE_KEY = "balkan-band-locale";
+
+      /*
+        TODO: Replace band name + tagline in locales/en.json + locales/mk.json (hero)
+        TODO: Replace gallery images in locales/* (gallery.items)
+        TODO: Replace track URLs in locales/* (tracks.items)
+        TODO: Replace contact email/phone/location/socials in locales/* (contact)
+      */
+
+      const LOCALE_FILES = {
+        en: "locales/en.json",
+        mk: "locales/mk.json",
+      };
+      const AVAILABLE_LOCALES = Object.keys(LOCALE_FILES);
+      const DEFAULT_LOCALE = "en";
+
+      const loadLocale = async (locale) => {
+        const response = await fetch(LOCALE_FILES[locale]);
+        if (!response.ok) {
+          throw new Error(`Failed to load locale: ${locale}`);
+        }
+        return response.json();
+      };
+
+      const formatText = (text, vars = {}) =>
+        text.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? "");
+
+      const getInitialLocale = () => {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return LOCALE_FILES[stored] ? stored : DEFAULT_LOCALE;
+      };
+
+      function Navbar({
+        dict,
+        locale,
+        setLocale,
+        activeSection,
+        menuOpen,
+        setMenuOpen,
+        availableLocales,
+      }) {
+        const locales = availableLocales;
+
+        return (
+          <header className="site-header">
+            <div className="container nav-inner">
+              <a
+                href="#hero"
+                className="logo"
+                onClick={() => setMenuOpen(false)}
+              >
+                {dict.hero.bandName}
+              </a>
+
+              <nav className={`nav-links ${menuOpen ? "open" : ""}`} aria-label={dict.nav.ariaLabel}>
+                <a
+                  href="#hero"
+                  className={activeSection === "hero" ? "active" : ""}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {dict.nav.home}
+                </a>
+                <a
+                  href="#tracks"
+                  className={activeSection === "tracks" ? "active" : ""}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {dict.nav.tracks}
+                </a>
+                <a
+                  href="#about"
+                  className={activeSection === "about" ? "active" : ""}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {dict.nav.about}
+                </a>
+                <a
+                  href="#contact"
+                  className={activeSection === "contact" ? "active" : ""}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {dict.nav.contact}
+                </a>
+
+                <div className="nav-divider" aria-hidden="true"></div>
+
+                <div className="lang-switch" role="group" aria-label={dict.nav.languageLabel}>
+                  {locales.map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      className={`lang-btn ${locale === code ? "active" : ""}`}
+                      onClick={() => setLocale(code)}
+                    >
+                      {dict.locales?.[code] || code.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </nav>
+
+              <button
+                className="menu-toggle"
+                type="button"
+                aria-label={dict.nav.menuLabel}
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((prev) => !prev)}
+              >
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+            </div>
+          </header>
+        );
+      }
+
+      function HeroGallery({ dict, onOpenLightbox }) {
+        return (
+          <section id="hero" className="section hero">
+            <div className="container hero-grid">
+              <div className="hero-text">
+                <p className="eyebrow">{dict.hero.eyebrow}</p>
+                <h1>{dict.hero.bandName}</h1>
+                <p className="lead">{dict.hero.tagline}</p>
+                <div className="cta-row">
+                  <a href="#tracks" className="btn primary">
+                    {dict.hero.ctaListen}
+                  </a>
+                  <a href="#contact" className="btn ghost">
+                    {dict.hero.ctaContact}
+                  </a>
+                </div>
+              </div>
+              <div className="hero-card">
+                <h3>{dict.hero.cardTitle}</h3>
+                <p>{dict.hero.cardBody}</p>
+                <div className="chips">
+                  {dict.hero.tags.map((tag, index) => (
+                    <span className="chip" key={`${tag}-${index}`}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="container gallery-block">
+              <div className="section-header">
+                <h2>{dict.gallery.title}</h2>
+                <p>{dict.gallery.subtitle}</p>
+              </div>
+              <div className="gallery-grid">
+                {dict.gallery.items.map((item, index) => (
+                  <button
+                    type="button"
+                    className="gallery-item"
+                    key={`${item.src}-${index}`}
+                    onClick={() => onOpenLightbox(index)}
+                    aria-label={formatText(dict.gallery.openLabel, { index: index + 1 })}
+                  >
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function TracksSection({ dict, nowPlayingId, onPlay, onPause, onEnded, audioRefs }) {
+        const currentTrack = useMemo(
+          () => dict.tracks.items.find((track) => track.id === nowPlayingId),
+          [dict, nowPlayingId]
+        );
+
+        return (
+          <section id="tracks" className="section">
+            <div className="container">
+              <div className="section-header">
+                <h2>{dict.tracks.title}</h2>
+                <p>{dict.tracks.subtitle}</p>
+              </div>
+
+              {currentTrack ? (
+                <div className="now-playing">
+                  {formatText(dict.tracks.nowPlaying, { track: currentTrack.title })}
+                </div>
+              ) : null}
+
+              <div className="tracks-grid">
+                {dict.tracks.items.map((track) => (
+                  <article
+                    key={track.id}
+                    className={`track-card ${nowPlayingId === track.id ? "playing" : ""}`}
+                  >
+                    <div className="track-head">
+                      <div>
+                        <h3>{track.title}</h3>
+                        <p>{track.description}</p>
+                      </div>
+                      <span className="track-duration">
+                        {dict.tracks.durationLabel} {track.duration}
+                      </span>
+                    </div>
+                    <audio
+                      controls
+                      preload="none"
+                      ref={(el) => {
+                        if (el) {
+                          audioRefs.current[track.id] = el;
+                        }
+                      }}
+                      onPlay={() => onPlay(track.id)}
+                      onPause={() => onPause(track.id)}
+                      onEnded={() => onEnded(track.id)}
+                    >
+                      <source src={track.src} type="audio/mpeg" />
+                    </audio>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function AboutSection({ dict }) {
+        return (
+          <section id="about" className="section alt">
+            <div className="container about-grid">
+              <div className="about-text">
+                <div className="section-header">
+                  <h2>{dict.about.title}</h2>
+                  <p>{dict.about.subtitle}</p>
+                </div>
+                <p>{dict.about.body}</p>
+                <p>{dict.about.influences}</p>
+              </div>
+              <div className="about-cards">
+                <div className="about-card">
+                  <h3>{dict.about.instrumentsTitle}</h3>
+                  <ul>
+                    {dict.about.instruments.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="about-card">
+                  <h3>{dict.about.membersTitle}</h3>
+                  <ul>
+                    {dict.about.members.map((member) => (
+                      <li key={member.name}>
+                        <strong>{member.name}</strong> — {member.instrument}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function SocialIcon({ type }) {
+        if (type === "instagram") {
+          return (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="17" cy="7" r="1.2" fill="currentColor" />
+            </svg>
+          );
+        }
+
+        if (type === "youtube") {
+          return (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <polygon points="10,9 16,12 10,15" fill="currentColor" />
+            </svg>
+          );
+        }
+
+        if (type === "bandcamp") {
+          return (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <polygon points="4,17 9,7 20,7 15,17" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          );
+        }
+
+        return null;
+      }
+
+      function ContactSection({ dict }) {
+        const [formData, setFormData] = useState({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+        const [errors, setErrors] = useState({});
+        const [status, setStatus] = useState("idle");
+
+        const handleChange = (event) => {
+          const { name, value } = event.target;
+          setFormData((prev) => ({ ...prev, [name]: value }));
+        };
+
+        const validate = () => {
+          const nextErrors = {};
+          if (!formData.name.trim()) nextErrors.name = dict.contact.form.required;
+          if (!formData.email.trim()) {
+            nextErrors.email = dict.contact.form.required;
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            nextErrors.email = dict.contact.form.invalidEmail;
+          }
+          if (!formData.message.trim()) nextErrors.message = dict.contact.form.required;
+          return nextErrors;
+        };
+
+        const handleSubmit = (event) => {
+          event.preventDefault();
+          const nextErrors = validate();
+          setErrors(nextErrors);
+          if (Object.keys(nextErrors).length > 0) {
+            setStatus("error");
+            return;
+          }
+
+          const subject = formData.subject.trim() || dict.contact.form.defaultSubject;
+          const body = `${dict.contact.form.mailtoIntro}\n\n${dict.contact.form.name}: ${formData.name}\n${dict.contact.form.email}: ${formData.email}\n\n${formData.message}`;
+          const mailto = `mailto:${dict.contact.details.email}?subject=${encodeURIComponent(
+            subject
+          )}&body=${encodeURIComponent(body)}`;
+
+          window.location.href = mailto;
+          setStatus("sent");
+        };
+
+        return (
+          <section id="contact" className="section">
+            <div className="container contact-grid">
+              <div className="contact-info">
+                <div className="section-header">
+                  <h2>{dict.contact.title}</h2>
+                  <p>{dict.contact.lead}</p>
+                </div>
+
+                <div className="contact-card">
+                  <h3>{dict.contact.detailsTitle}</h3>
+                  <ul className="contact-list">
+                    <li>
+                      <span>{dict.contact.emailLabel}</span>
+                      <a href={`mailto:${dict.contact.details.email}`}>
+                        {dict.contact.details.email}
+                      </a>
+                    </li>
+                    <li>
+                      <span>{dict.contact.phoneLabel}</span>
+                      <a href={`tel:${dict.contact.details.phone}`}>
+                        {dict.contact.details.phone}
+                      </a>
+                    </li>
+                    <li>
+                      <span>{dict.contact.locationLabel}</span>
+                      <span>{dict.contact.details.location}</span>
+                    </li>
+                  </ul>
+
+                  <div className="socials">
+                    <p>{dict.contact.socialsTitle}</p>
+                    <div className="social-links">
+                      {dict.contact.socials.map((social) => (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={social.label}
+                        >
+                          <SocialIcon type={social.type} />
+                          <span>{social.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                <h3>{dict.contact.formTitle}</h3>
+
+                <label>
+                  {dict.contact.form.name}
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.name)}
+                    required
+                  />
+                  {errors.name ? <span className="error">{errors.name}</span> : null}
+                </label>
+
+                <label>
+                  {dict.contact.form.email}
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.email)}
+                    required
+                  />
+                  {errors.email ? <span className="error">{errors.email}</span> : null}
+                </label>
+
+                <label>
+                  {dict.contact.form.subject}
+                  <input
+                    type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                  />
+                </label>
+
+                <label>
+                  {dict.contact.form.message}
+                  <textarea
+                    name="message"
+                    rows="5"
+                    value={formData.message}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.message)}
+                    required
+                  ></textarea>
+                  {errors.message ? (
+                    <span className="error">{errors.message}</span>
+                  ) : null}
+                </label>
+
+                <button type="submit" className="btn primary">
+                  {dict.contact.form.send}
+                </button>
+                {status === "sent" ? (
+                  <p className="form-note">{dict.contact.form.mailtoNote}</p>
+                ) : null}
+              </form>
+            </div>
+          </section>
+        );
+      }
+
+      function Footer({ dict }) {
+        return (
+          <footer className="footer">
+            <div className="container footer-inner">
+              <p>{dict.footer.text}</p>
+              <a href="#hero">{dict.footer.backToTop}</a>
+            </div>
+          </footer>
+        );
+      }
+
+      function Lightbox({ dict, images, index, onClose, onPrev, onNext }) {
+        if (index === null) return null;
+        const image = images[index];
+
+        return (
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={dict.gallery.dialogLabel}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) onClose();
+            }}
+          >
+            <button type="button" className="lightbox-close" onClick={onClose} aria-label={dict.gallery.closeLabel}>
+              ×
+            </button>
+            <button type="button" className="lightbox-nav prev" onClick={onPrev} aria-label={dict.gallery.prevLabel}>
+              ‹
+            </button>
+            <img src={image.src} alt={image.alt} />
+            <button type="button" className="lightbox-nav next" onClick={onNext} aria-label={dict.gallery.nextLabel}>
+              ›
+            </button>
+          </div>
+        );
+      }
+
+      function App() {
+        const [locale, setLocale] = useState(getInitialLocale);
+        const [translations, setTranslations] = useState({});
+        const [isLoading, setIsLoading] = useState(true);
+        const [activeSection, setActiveSection] = useState("hero");
+        const [menuOpen, setMenuOpen] = useState(false);
+        const [lightboxIndex, setLightboxIndex] = useState(null);
+        const [nowPlayingId, setNowPlayingId] = useState(null);
+        const audioRefs = useRef({});
+
+        const dict = translations[locale] || translations[DEFAULT_LOCALE];
+
+        useEffect(() => {
+          if (!translations[locale] && translations[DEFAULT_LOCALE]) {
+            setLocale(DEFAULT_LOCALE);
+          }
+        }, [translations, locale]);
+
+        useEffect(() => {
+          let isMounted = true;
+
+          const loadAllLocales = async () => {
+            const results = await Promise.all(
+              AVAILABLE_LOCALES.map(async (code) => {
+                try {
+                  const data = await loadLocale(code);
+                  return [code, data];
+                } catch (error) {
+                  return [code, null];
+                }
+              })
+            );
+
+            if (!isMounted) return;
+
+            const nextTranslations = {};
+            results.forEach(([code, data]) => {
+              if (data) {
+                nextTranslations[code] = data;
+              }
+            });
+
+            setTranslations(nextTranslations);
+            setIsLoading(false);
+          };
+
+          loadAllLocales();
+
+          return () => {
+            isMounted = false;
+          };
+        }, []);
+
+        useEffect(() => {
+          if (!dict) return;
+          localStorage.setItem(STORAGE_KEY, locale);
+          document.documentElement.lang = locale;
+          if (dict.meta?.pageTitle) {
+            document.title = dict.meta.pageTitle;
+          }
+        }, [locale, dict]);
+
+        useEffect(() => {
+          if (!dict) return;
+          const sectionIds = ["hero", "tracks", "about", "contact"];
+          const sections = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+
+          if (!sections.length) return;
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries.filter((entry) => entry.isIntersecting);
+              if (!visible.length) return;
+              visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+              setActiveSection(visible[0].target.id);
+            },
+            {
+              rootMargin: "-40% 0px -45% 0px",
+              threshold: [0.1, 0.25, 0.5, 0.75],
+            }
+          );
+
+          sections.forEach((section) => observer.observe(section));
+          return () => observer.disconnect();
+        }, [dict]);
+
+        useEffect(() => {
+          if (lightboxIndex === null) return undefined;
+          const handleKey = (event) => {
+            if (event.key === "Escape") onCloseLightbox();
+            if (event.key === "ArrowRight") onNextLightbox();
+            if (event.key === "ArrowLeft") onPrevLightbox();
+          };
+          const previousOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          document.addEventListener("keydown", handleKey);
+          return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener("keydown", handleKey);
+          };
+        }, [lightboxIndex, dict]);
+
+        useEffect(() => {
+          if (!dict) return;
+          setLightboxIndex(null);
+          setMenuOpen(false);
+        }, [locale, dict]);
+
+        const onOpenLightbox = (index) => setLightboxIndex(index);
+        const onCloseLightbox = () => setLightboxIndex(null);
+        const onPrevLightbox = () =>
+          setLightboxIndex((prev) =>
+            prev === null ? null : (prev - 1 + dict.gallery.items.length) % dict.gallery.items.length
+          );
+        const onNextLightbox = () =>
+          setLightboxIndex((prev) =>
+            prev === null ? null : (prev + 1) % dict.gallery.items.length
+          );
+
+        const handlePlay = (id) => {
+          Object.entries(audioRefs.current).forEach(([key, audio]) => {
+            if (key !== id && audio && !audio.paused) {
+              audio.pause();
+              audio.currentTime = 0;
+            }
+          });
+          setNowPlayingId(id);
+        };
+
+        const handlePause = (id) => {
+          setNowPlayingId((prev) => (prev === id ? null : prev));
+        };
+
+        const handleEnded = (id) => {
+          setNowPlayingId((prev) => (prev === id ? null : prev));
+        };
+
+        if (isLoading || !dict) {
+          return <div className="loading" aria-busy="true"></div>;
+        }
+
+        return (
+          <>
+            <Navbar
+              dict={dict}
+              locale={locale}
+              setLocale={setLocale}
+              activeSection={activeSection}
+              menuOpen={menuOpen}
+              setMenuOpen={setMenuOpen}
+              availableLocales={AVAILABLE_LOCALES}
+            />
+            <main>
+              <HeroGallery dict={dict} onOpenLightbox={onOpenLightbox} />
+              <TracksSection
+                dict={dict}
+                nowPlayingId={nowPlayingId}
+                onPlay={handlePlay}
+                onPause={handlePause}
+                onEnded={handleEnded}
+                audioRefs={audioRefs}
+              />
+              <AboutSection dict={dict} />
+              <ContactSection dict={dict} />
+            </main>
+            <Footer dict={dict} />
+            <Lightbox
+              dict={dict}
+              images={dict.gallery.items}
+              index={lightboxIndex}
+              onClose={onCloseLightbox}
+              onPrev={onPrevLightbox}
+              onNext={onNextLightbox}
+            />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+{
+  "locales": {
+    "en": "EN",
+    "mk": "МК"
+  },
+  "meta": {
+    "pageTitle": "Златна Река - Балкански етно бенд"
+  },
+  "nav": {
+    "home": "Почетна",
+    "tracks": "Нумери",
+    "about": "Приказна",
+    "contact": "Контакт",
+    "languageLabel": "Избор на јазик",
+    "menuLabel": "Отвори мени",
+    "ariaLabel": "Главна навигација"
+  },
+  "hero": {
+    "eyebrow": "Балкански етно бенд",
+    "bandName": "Златна Река",
+    "tagline": "Топол, земјен звук што ткае планински напеви, речни ритми и ора.",
+    "ctaListen": "Слушај",
+    "ctaContact": "Контакт",
+    "cardTitle": "Во живо и студио",
+    "cardBody": "Гајда, кавал, тамбура, тапан и гласови — корени во ритуалните песни од Македонија, Србија, Бугарија и Грција.",
+    "tags": [
+      "Гајда",
+      "Кавал",
+      "Тамбура",
+      "Тапан",
+      "Гласови"
+    ]
+  },
+  "gallery": {
+    "title": "Галерија",
+    "subtitle": "Моменти од проби и настапи.",
+    "openLabel": "Отвори слика {{index}}",
+    "dialogLabel": "Преглед на слики",
+    "closeLabel": "Затвори",
+    "prevLabel": "Претходна",
+    "nextLabel": "Следна",
+    "items": [
+      {
+        "src": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80",
+        "alt": "Сценски светла и настап во живо."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80",
+        "alt": "Традиционални инструменти на дрвена маса."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=900&q=80",
+        "alt": "Вокалист со топло осветлување."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=900&q=80",
+        "alt": "Бенд на проба во интимен простор."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1461783436728-0a921771469a?auto=format&fit=crop&w=900&q=80",
+        "alt": "Рака што свири жици на народен инструмент."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1444824775686-4185e7dc84a0?auto=format&fit=crop&w=900&q=80",
+        "alt": "Публика што ужива во настап."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80",
+        "alt": "Ноќна сцена со топли бои."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80",
+        "alt": "Микрофон и детали од народна носија."
+      }
+    ]
+  },
+  "tracks": {
+    "title": "Нумери",
+    "subtitle": "Неколку препознатливи теми од репертоарот.",
+    "nowPlaying": "Се слуша: {{track}}",
+    "durationLabel": "Времетраење:",
+    "items": [
+      {
+        "id": "track-1",
+        "title": "Оро на Зора",
+        "description": "Бавно растечко оро со кавал и слоеви гласови.",
+        "src": "audio/track1.mp3",
+        "duration": "3:42"
+      },
+      {
+        "id": "track-2",
+        "title": "Речни Плетенки",
+        "description": "Тамбура води мелодија со мек тапански пулс.",
+        "src": "audio/track2.mp3",
+        "duration": "4:06"
+      },
+      {
+        "id": "track-3",
+        "title": "Планински Оган",
+        "description": "Гајдарски линии над 7/8 ритам и орнаментирани вокали.",
+        "src": "audio/track3.mp3",
+        "duration": "2:58"
+      },
+      {
+        "id": "track-4",
+        "title": "Камен Мост",
+        "description": "Интимен двоглас со рамков тапан и топли текстури.",
+        "src": "audio/track4.mp3",
+        "duration": "3:21"
+      },
+      {
+        "id": "track-5",
+        "title": "Фестивален Сјај",
+        "description": "Брзо оро за отворени сцени и ноќни играња.",
+        "src": "audio/track5.mp3",
+        "duration": "4:28"
+      }
+    ]
+  },
+  "about": {
+    "title": "Приказна",
+    "subtitle": "Традиција што живее денес.",
+    "body": "Формирани во 2016 година во Скопје, Златна Река ги обединува музичарите од регионот за да ги прераскажуваат балканските ритуални песни, селски ора и епски балади. Настапите ги спојуваат суровите акустични тембри со современи аранжмани.",
+    "influences": "Влијанијата доаѓаат од македонската, српската, бугарската и грчката традиција — нерамни ритми, повикувачки вокали и хипнотични дувачки и тапани.",
+    "instrumentsTitle": "Инструменти",
+    "instruments": [
+      "Гајда",
+      "Кавал",
+      "Тамбура",
+      "Тапан",
+      "Рамков тапан"
+    ],
+    "membersTitle": "Членови",
+    "members": [
+      {
+        "name": "Ана Петрова",
+        "instrument": "Вокал"
+      },
+      {
+        "name": "Игор Стојанов",
+        "instrument": "Гајда"
+      },
+      {
+        "name": "Мира Колева",
+        "instrument": "Кавал"
+      },
+      {
+        "name": "Борис Димитров",
+        "instrument": "Тамбура"
+      },
+      {
+        "name": "Виктор Илиев",
+        "instrument": "Тапан"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Контакт",
+    "lead": "За настапи, фестивали и соработки.",
+    "detailsTitle": "Букирање и медиуми",
+    "emailLabel": "Е-пошта",
+    "phoneLabel": "Телефон",
+    "locationLabel": "База",
+    "details": {
+      "email": "hello@zlatnareka.com",
+      "phone": "+389 70 123 456",
+      "location": "Скопје, Северна Македонија"
+    },
+    "socialsTitle": "Социјални мрежи",
+    "socials": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com",
+        "type": "instagram"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com",
+        "type": "youtube"
+      },
+      {
+        "label": "Bandcamp",
+        "href": "https://bandcamp.com",
+        "type": "bandcamp"
+      }
+    ],
+    "formTitle": "Испрати порака",
+    "form": {
+      "name": "Име",
+      "email": "Е-пошта",
+      "subject": "Наслов",
+      "defaultSubject": "Барање за настап",
+      "message": "Порака",
+      "send": "Испрати",
+      "required": "Задолжително",
+      "invalidEmail": "Внесете валидна е-пошта.",
+      "mailtoIntro": "Порака од веб-страницата",
+      "mailtoNote": "Пораката ќе се отвори во вашиот е-пошта клиент."
+    }
+  },
+  "footer": {
+    "text": "© 2026 Златна Река. Сите права задржани.",
+    "backToTop": "Врати се горе"
+  }
+}

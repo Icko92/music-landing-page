@@ -1,0 +1,205 @@
+{
+  "locales": {
+    "en": "EN",
+    "mk": "MK"
+  },
+  "meta": {
+    "pageTitle": "Zlatna Reka - Balkan Ethno Band"
+  },
+  "nav": {
+    "home": "Home",
+    "tracks": "Tracks",
+    "about": "Story",
+    "contact": "Contact",
+    "languageLabel": "Language selector",
+    "menuLabel": "Toggle menu",
+    "ariaLabel": "Primary"
+  },
+  "hero": {
+    "eyebrow": "Balkan Ethno Band",
+    "bandName": "Zlatna Reka",
+    "tagline": "A warm, earthy soundscape weaving mountain chants, river rhythms, and dance tunes.",
+    "ctaListen": "Listen",
+    "ctaContact": "Contact",
+    "cardTitle": "Live & Studio",
+    "cardBody": "Gaida, kaval, tambura, tapan, and voices—rooted in ritual songs from Macedonia, Serbia, Bulgaria, and Greece.",
+    "tags": [
+      "Gaida",
+      "Kaval",
+      "Tambura",
+      "Tapan",
+      "Voices"
+    ]
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "Moments from rehearsals and the road.",
+    "openLabel": "Open image {{index}}",
+    "dialogLabel": "Image viewer",
+    "closeLabel": "Close",
+    "prevLabel": "Previous",
+    "nextLabel": "Next",
+    "items": [
+      {
+        "src": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80",
+        "alt": "Stage lights and live performance."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80",
+        "alt": "Traditional instruments on a wooden table."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=900&q=80",
+        "alt": "Singer close-up with warm lighting."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=900&q=80",
+        "alt": "Band rehearsal in a cozy room."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1461783436728-0a921771469a?auto=format&fit=crop&w=900&q=80",
+        "alt": "Hands playing strings on a folk instrument."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1444824775686-4185e7dc84a0?auto=format&fit=crop&w=900&q=80",
+        "alt": "Crowd enjoying a live folk set."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80",
+        "alt": "Night festival stage with warm colors."
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80",
+        "alt": "Microphone and folk costume details."
+      }
+    ]
+  },
+  "tracks": {
+    "title": "Tracks",
+    "subtitle": "A few signature pieces from the repertoire.",
+    "nowPlaying": "Now playing: {{track}}",
+    "durationLabel": "Duration:",
+    "items": [
+      {
+        "id": "track-1",
+        "title": "Oro at Dawn",
+        "description": "Slow-building circle dance with kaval drone and layered voices.",
+        "src": "audio/track1.mp3",
+        "duration": "3:42"
+      },
+      {
+        "id": "track-2",
+        "title": "River Braids",
+        "description": "Tambura-led melody, soft tapan pulse, and whispered refrains.",
+        "src": "audio/track2.mp3",
+        "duration": "4:06"
+      },
+      {
+        "id": "track-3",
+        "title": "Mountain Fire",
+        "description": "Gaida runs over a 7/8 rhythm with bright vocal ornaments.",
+        "src": "audio/track3.mp3",
+        "duration": "2:58"
+      },
+      {
+        "id": "track-4",
+        "title": "Stonebridge Lullaby",
+        "description": "An intimate vocal duet with frame drum and bowed textures.",
+        "src": "audio/track4.mp3",
+        "duration": "3:21"
+      },
+      {
+        "id": "track-5",
+        "title": "Festival Glow",
+        "description": "Up-tempo oro built for open-air stages and late-night dancing.",
+        "src": "audio/track5.mp3",
+        "duration": "4:28"
+      }
+    ]
+  },
+  "about": {
+    "title": "Story",
+    "subtitle": "Rooted in tradition, shaped for today.",
+    "body": "Formed in 2016 in Skopje, Zlatna Reka brings together musicians from across the region to reimagine Balkan ritual songs, village dances, and epic ballads. Their performances blend raw acoustic timbres with contemporary arrangements, keeping the pulse of the past alive while speaking in a modern voice.",
+    "influences": "Influences span Macedonian, Serbian, Bulgarian, and Greek traditions—odd meters, call-and-response vocals, and the hypnotic texture of ancient winds and drums.",
+    "instrumentsTitle": "Instruments",
+    "instruments": [
+      "Gaida",
+      "Kaval",
+      "Tambura",
+      "Tapan",
+      "Frame drum"
+    ],
+    "membersTitle": "Members",
+    "members": [
+      {
+        "name": "Ana Petrova",
+        "instrument": "Voice"
+      },
+      {
+        "name": "Igor Stojanov",
+        "instrument": "Gaida"
+      },
+      {
+        "name": "Mira Koleva",
+        "instrument": "Kaval"
+      },
+      {
+        "name": "Boris Dimitrov",
+        "instrument": "Tambura"
+      },
+      {
+        "name": "Viktor Iliev",
+        "instrument": "Tapan"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "For bookings, festivals, and collaborations.",
+    "detailsTitle": "Bookings & Press",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "locationLabel": "Base",
+    "details": {
+      "email": "hello@zlatnareka.com",
+      "phone": "+389 70 123 456",
+      "location": "Skopje, North Macedonia"
+    },
+    "socialsTitle": "Socials",
+    "socials": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com",
+        "type": "instagram"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com",
+        "type": "youtube"
+      },
+      {
+        "label": "Bandcamp",
+        "href": "https://bandcamp.com",
+        "type": "bandcamp"
+      }
+    ],
+    "formTitle": "Send a message",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "defaultSubject": "Booking inquiry",
+      "message": "Message",
+      "send": "Send message",
+      "required": "Required",
+      "invalidEmail": "Enter a valid email.",
+      "mailtoIntro": "Message from the website",
+      "mailtoNote": "Your message will open in your email app."
+    }
+  },
+  "footer": {
+    "text": "© 2026 Zlatna Reka. All rights reserved.",
+    "backToTop": "Back to top"
+  }
+}
